@@ -7,7 +7,7 @@ export const SITE_PROFILE = {
 } as const;
 
 export const SITE_CONTACT = {
-  email: "aaryan@aaryanporwal.com",
+  email: "aaryan@aaryan.cc",
   linkedin: "https://www.linkedin.com/in/aaryan-porwal/",
   calendar: "https://cal.com/aaryan",
   github: "https://github.com/aaryanporwal",
