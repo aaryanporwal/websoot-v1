@@ -6,6 +6,10 @@ export default defineConfig({
   integrations: [react()],
   image: {
     layout: "constrained",
+    // Scrapbook post images are optimized at build time (src/pages/scrapbook.astro).
+    remotePatterns: [
+      { protocol: "https", hostname: "scrapbook.hackclub-assets.com" },
+    ],
   },
   vite: {
     build: {

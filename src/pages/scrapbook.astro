@@ -1,0 +1,166 @@
+---
+import { Picture } from "astro:assets";
+import BlogLayout from "../layouts/BlogLayout.astro";
+import {
+  SCRAPBOOK_PROFILE_URL,
+  fetchScrapbookPosts,
+  isVideo,
+} from "../lib/scrapbook";
+import { readImageMeta } from "../lib/scrapbookImages";
+
+const posts = await fetchScrapbookPosts();
+// Only hosts listed in astro.config.mjs image.remotePatterns can be optimized.
+const OPTIMIZABLE_HOST = "scrapbook.hackclub-assets.com";
+const imageMeta = await readImageMeta(
+  posts.flatMap((post) =>
+    post.attachments.filter((url) => !isVideo(url) && new URL(url).hostname === OPTIMIZABLE_HOST),
+  ),
+);
+
+// The first image on the page is the likely LCP element: load it eagerly at high
+// priority. Everything else is lazy and decoded off the main thread.
+const firstImageUrl = posts
+  .flatMap((post) => post.attachments)
+  .find((url) => !isVideo(url));
+
+const dateFormat = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+
+// Content column is max-w-3xl (768px) inside page padding.
+const SIZES_FULL = "(min-width: 832px) 704px, calc(100vw - 3rem)";
+const SIZES_HALF = "(min-width: 832px) 344px, (min-width: 640px) calc(50vw - 3rem), calc(100vw - 3rem)";
+const WIDTHS = [320, 480, 704, 960, 1408];
+---
+
+<BlogLayout
+  title="Scrapbook - Aaryan Porwal"
+  description="Aaryan Porwal's Hack Club Scrapbook: small, unpolished updates on things being built."
+  canonicalPath="/scrapbook/"
+>
+  <main class="relative mx-auto max-w-container px-6 py-24 sm:px-10 lg:px-16">
+    <section class="max-w-5xl">
+      <h1 class="font-display text-fluid-lg font-semibold leading-[0.95] tracking-tightest text-white">
+        Scrapbook
+      </h1>
+      <p class="mt-8 max-w-2xl font-sans text-lg text-muted sm:text-xl">
+        Small, unpolished updates on things I'm building, from my{" "}
+        <a
+          href={SCRAPBOOK_PROFILE_URL}
+          class="text-white underline decoration-voltage underline-offset-4 outline-none transition-colors hover:text-voltage focus-visible:text-voltage"
+        >
+          Hack Club Scrapbook
+        </a>
+        .
+      </p>
+    </section>
+
+    {
+      posts.length === 0 ? (
+        <p class="mt-16 font-sans text-lg text-muted">
+          Couldn't load posts right now. They're all on{" "}
+          <a
+            href={SCRAPBOOK_PROFILE_URL}
+            class="text-white underline decoration-voltage underline-offset-4 hover:text-voltage"
+          >
+            Scrapbook
+          </a>
+          .
+        </p>
+      ) : (
+        <section class="mt-16 grid max-w-3xl grid-cols-1 gap-6" aria-label="Scrapbook posts">
+          {posts.map((post) => {
+            const single = post.attachments.length === 1;
+            return (
+              <article class="min-w-0 rounded-[24px] border border-line bg-surface p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-4 font-sans text-sm text-muted">
+                  <time datetime={post.postedAt}>
+                    {dateFormat.format(new Date(post.postedAt))}
+                  </time>
+                  {post.slackUrl ? (
+                    <a
+                      href={post.slackUrl}
+                      class="text-voltage outline-none hover:underline focus-visible:underline"
+                    >
+                      Slack {"->"}
+                    </a>
+                  ) : null}
+                </div>
+                {post.segments.length > 0 ? (
+                  <p class="mt-4 whitespace-pre-line break-words font-sans text-base leading-7 text-white sm:text-lg">
+                    {post.segments.map((segment) =>
+                      segment.href ? (
+                        <a
+                          href={segment.href}
+                          class="underline decoration-voltage underline-offset-4 outline-none transition-colors hover:text-voltage focus-visible:text-voltage"
+                        >
+                          {segment.text}
+                        </a>
+                      ) : (
+                        segment.text
+                      ),
+                    )}
+                  </p>
+                ) : null}
+                {post.attachments.length > 0 ? (
+                  <div class:list={["mt-6 grid grid-cols-1 gap-3", !single && "sm:grid-cols-2"]}>
+                    {post.attachments.map((url) => {
+                      if (isVideo(url)) {
+                        return (
+                          <video
+                            src={url}
+                            controls
+                            playsinline
+                            preload="none"
+                            class="w-full min-w-0 rounded-2xl border border-line bg-ink"
+                          />
+                        );
+                      }
+                      const meta = imageMeta.get(url);
+                      const eager = url === firstImageUrl;
+                      return (
+                        <a
+                          href={url}
+                          class="block min-w-0 overflow-hidden rounded-2xl border border-line bg-ink outline-none focus-visible:border-voltage"
+                        >
+                          {meta ? (
+                            <Picture
+                              src={url}
+                              width={meta.width}
+                              height={meta.height}
+                              formats={["avif", "webp"]}
+                              widths={WIDTHS.filter((w) => w <= meta.width).concat(
+                                meta.width < WIDTHS[0] ? [meta.width] : [],
+                              )}
+                              sizes={single ? SIZES_FULL : SIZES_HALF}
+                              alt=""
+                              loading={eager ? "eager" : "lazy"}
+                              fetchpriority={eager ? "high" : "auto"}
+                              decoding="async"
+                              class="h-auto w-full max-w-full"
+                              style={`background-image:url(${meta.placeholder});background-size:cover;`}
+                            />
+                          ) : (
+                            <img
+                              src={url}
+                              alt=""
+                              loading="lazy"
+                              decoding="async"
+                              class="h-auto w-full max-w-full"
+                            />
+                          )}
+                        </a>
+                      );
+                    })}
+                  </div>
+                ) : null}
+              </article>
+            );
+          })}
+        </section>
+      )
+    }
+  </main>
+</BlogLayout>
