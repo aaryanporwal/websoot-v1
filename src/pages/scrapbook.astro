@@ -1,0 +1,96 @@
+---
+import BlogLayout from "../layouts/BlogLayout.astro";
+import {
+  SCRAPBOOK_PROFILE_URL,
+  fetchScrapbookPosts,
+  isVideo,
+} from "../lib/scrapbook";
+
+const posts = await fetchScrapbookPosts();
+const dateFormat = new Intl.DateTimeFormat("en", {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+});
+---
+
+<BlogLayout
+  title="Scrapbook - Aaryan Porwal"
+  description="Aaryan Porwal's Hack Club Scrapbook: small updates on things being built."
+  canonicalPath="/scrapbook/"
+>
+  <main class="relative mx-auto max-w-container px-6 py-24 sm:px-10 lg:px-16">
+    <section class="max-w-5xl">
+      <h1 class="font-display text-fluid-lg font-semibold leading-[0.95] tracking-tightest text-white">
+        Scrapbook
+      </h1>
+      <p class="mt-8 max-w-2xl font-sans text-lg text-muted sm:text-xl">
+        Small, unpolished updates from my <a
+          href={SCRAPBOOK_PROFILE_URL}
+          class="text-voltage underline-offset-4 hover:underline focus-visible:underline"
+          >Hack Club Scrapbook</a
+        >.
+      </p>
+    </section>
+
+    {
+      posts.length === 0 ? (
+        <p class="mt-16 font-sans text-muted">
+          Couldn't load posts right now. See them on{" "}
+          <a href={SCRAPBOOK_PROFILE_URL} class="text-voltage hover:underline">
+            Scrapbook
+          </a>
+          .
+        </p>
+      ) : (
+        <section class="mt-16 grid gap-6" aria-label="Scrapbook posts">
+          {posts.map((post) => (
+            <article class="border-y border-line py-8">
+              <time
+                datetime={post.postedAt}
+                class="font-sans text-sm text-muted"
+              >
+                {post.slackUrl ? (
+                  <a href={post.slackUrl} class="hover:text-voltage">
+                    {dateFormat.format(new Date(post.postedAt))}
+                  </a>
+                ) : (
+                  dateFormat.format(new Date(post.postedAt))
+                )}
+              </time>
+              {post.text ? (
+                <p class="mt-4 max-w-3xl whitespace-pre-line break-words font-sans text-base leading-7 text-white sm:text-lg">
+                  {post.text}
+                </p>
+              ) : null}
+              {post.attachments.length > 0 ? (
+                <div class="mt-6 grid max-w-3xl gap-4 sm:grid-cols-2">
+                  {post.attachments.map((url) =>
+                    isVideo(url) ? (
+                      <video
+                        src={url}
+                        controls
+                        preload="none"
+                        class="w-full rounded-lg border border-line"
+                      />
+                    ) : (
+                      <a href={url}>
+                        <img
+                          src={url}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          class="w-full rounded-lg border border-line"
+                        />
+                      </a>
+                    ),
+                  )}
+                </div>
+              ) : null}
+            </article>
+          ))}
+        </section>
+      )
+    }
+  </main>
+</BlogLayout>
