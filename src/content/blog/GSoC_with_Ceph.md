@@ -152,7 +152,7 @@ The two AI powered visual regression testing tools that I benchmarked were:
 Both the tools are really good and check all the right boxes, because of which deciding between the two wasn't easy. Applitools-Eyes came off to me as more feature rich, like having different match levels, etc. and Percy definetly had better UI and amazing documentation.
 In the end I chose Applitools-Eyes for the ceph dashboard, as it had some features like RCA (root cause analysis), that was just too good for me to give up.
 
-Currently for ceph dashboard, we're on Applitools's open source plan, which allows up to 10,000 checkpoint screenshots. For more details on the open source plan, visit [here](https://applitools.com/open-source-terms-of-use/).
+Currently for ceph dashboard, we're on Applitools's open source plan, which allows up to 10,000 checkpoint screenshots. For more details on the open source plan, visit [here](https://web.archive.org/web/20231205001253/https://applitools.com/open-source-terms-of-use/).
 
 ### What Visual Testing Is Not
 
