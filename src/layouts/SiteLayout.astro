@@ -37,8 +37,8 @@ const {
   webmcpPage,
 } = Astro.props;
 
-const canonical = new URL(canonicalPath, Astro.site ?? "https://aaryanporwal.com");
-const socialImageUrl = new URL(socialImage, Astro.site ?? "https://aaryanporwal.com");
+const canonical = new URL(canonicalPath, Astro.site ?? "https://aaryan.cc");
+const socialImageUrl = new URL(socialImage, Astro.site ?? "https://aaryan.cc");
 
 const posts = sortPosts(
   await getCollection("blog", ({ data }) => data.draft !== true),

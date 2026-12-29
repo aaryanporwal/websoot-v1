@@ -3,7 +3,7 @@ export const SITE_PROFILE = {
   role: "AI Systems & Web Engineer",
   summary:
     "Aaryan Porwal builds software with care and curiosity: interfaces, systems, React, agents, LLMs, and RAG tools that feel good to use.",
-  site: "https://aaryanporwal.com",
+  site: "https://aaryan.cc",
 } as const;
 
 export const SITE_CONTACT = {
