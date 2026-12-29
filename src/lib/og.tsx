@@ -60,7 +60,7 @@ export async function renderOgImage({
   title,
   description,
   label = "Blog",
-  meta = "aaryanporwal.com",
+  meta = "aaryan.cc",
 }: OgImageOptions) {
   const summary = description ? truncate(description) : undefined;
 

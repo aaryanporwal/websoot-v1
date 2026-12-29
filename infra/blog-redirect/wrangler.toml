@@ -3,5 +3,5 @@ main = "src/index.js"
 compatibility_date = "2024-01-01"
 
 [[routes]]
-pattern = "blog.aaryanporwal.com/*"
-zone_name = "aaryanporwal.com"
+pattern = "blog.aaryan.cc/*"
+zone_name = "aaryan.cc"

@@ -4,7 +4,7 @@ const posthogKey =
   import.meta.env.POSTHOG_KEY ||
   "phc_BzBUGcL3QBQozyrN8TmwpMZm3aSo9rppD6vtbLDQ5ajN";
 const posthogHost =
-  import.meta.env.POSTHOG_HOST || "https://hogxd.aaryanporwal.com";
+  import.meta.env.POSTHOG_HOST || "https://hogxd.aaryan.cc";
 
 let posthogClient: PostHog | null = null;
 
