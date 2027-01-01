@@ -6,6 +6,8 @@ export const SITE_PROFILE = {
   site: "https://aaryan.cc",
 } as const;
 
+export const PHOTOS_URL = "https://photos.aaryan.cc/";
+
 export const SITE_CONTACT = {
   email: "aaryan@aaryan.cc",
   linkedin: "https://www.linkedin.com/in/aaryan-porwal/",

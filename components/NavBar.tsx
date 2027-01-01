@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "motion/react";
 import { useSiteSounds } from "../hooks/useSiteSounds";
 import { HERO_CHROME_REVEAL_DELAY } from "./animationTimings";
+import { PHOTOS_URL } from "../src/lib/siteIdentity";
 import { PaletteIcon } from "./theme/ThemeMenu";
 
 const BLOG_URL = "/blog/";
@@ -10,6 +11,7 @@ const PROJECTS_URL = "https://github.com/aaryanporwal?tab=repositories";
 
 const LINKS = [
   { label: "Work", href: "#work", sectionId: "work" },
+  { label: "Photos", href: PHOTOS_URL, external: true },
   { label: "GitHub", href: PROJECTS_URL, external: true },
   { label: "Scrapbook", href: SCRAPBOOK_URL, external: true },
   { label: "Blog", href: BLOG_URL },
@@ -52,7 +54,7 @@ export default function NavBar({ onOpenTheme }: Props) {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["about", "work", "skills", "contact"];
+    const sectionIds = ["about", "work", "skills", "trips", "contact"];
     const onScroll = () => {
       const marker = window.innerHeight * 0.35;
       let current = "";
@@ -96,7 +98,7 @@ export default function NavBar({ onOpenTheme }: Props) {
             onClick={sounds.tap}
             aria-hidden={heroVisible}
             tabIndex={heroVisible ? -1 : undefined}
-            className={`font-display text-2xl font-bold tracking-tightest text-white transition-opacity duration-200 ease-out-strong sm:text-3xl ${
+            className={`whitespace-nowrap font-display text-2xl font-bold tracking-tightest text-white transition-opacity duration-200 ease-out-strong sm:text-3xl md:text-2xl lg:text-3xl ${
               heroVisible
                 ? "pointer-events-none opacity-0"
                 : "pointer-events-auto opacity-100"
@@ -105,7 +107,7 @@ export default function NavBar({ onOpenTheme }: Props) {
             <span className="font-semibold text-white">Aaryan Porwal</span>
           </a>
 
-          <nav className="hidden items-center gap-9 font-sans text-sm font-medium md:flex">
+          <nav className="hidden items-center gap-5 font-sans text-sm font-medium md:flex lg:gap-7 xl:gap-9">
             {LINKS.map((l) => {
               const isActive =
                 "sectionId" in l && l.sectionId === activeSection;
@@ -151,7 +153,7 @@ export default function NavBar({ onOpenTheme }: Props) {
                 sounds.tap();
                 openCommandSwitcher();
               }}
-              className="rounded-md border border-line bg-surface/30 px-2.5 py-1 font-sans text-[11px] font-semibold text-muted transition-[transform,border-color,color] duration-press ease-out-strong active:scale-[0.97] hover:border-voltage hover:text-voltage focus-visible:border-voltage focus-visible:text-voltage"
+              className="hidden rounded-md border border-line bg-surface/30 px-2.5 py-1 font-sans text-[11px] font-semibold text-muted transition-[transform,border-color,color] duration-press ease-out-strong active:scale-[0.97] hover:border-voltage hover:text-voltage focus-visible:border-voltage focus-visible:text-voltage lg:block"
             >
               Cmd+K
             </button>

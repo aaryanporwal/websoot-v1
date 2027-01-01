@@ -1,3 +1,5 @@
+import { PHOTOS_URL } from "./siteIdentity";
+
 export type CommandSection = "Navigation" | "Writing" | "Social";
 
 export type CommandItem = {
@@ -32,6 +34,13 @@ export const SITE_NAVIGATION: CommandItem[] = [
     href: "/blog/",
     section: "Navigation",
     description: "Writing archive",
+  },
+  {
+    title: "Trip photos",
+    href: PHOTOS_URL,
+    section: "Navigation",
+    description: "Photos from my trips, on a small Earth",
+    external: true,
   },
   {
     title: "Contact",
