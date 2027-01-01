@@ -5,6 +5,8 @@ import headAlertImg from "../assets/anya/head-alert.png";
 import headNeutralImg from "../assets/anya/head-neutral.png";
 import headSleepyImg from "../assets/anya/head-sleepy.png";
 import catTreatImg from "../assets/cat-treat.out.png";
+import earthImg from "../assets/trips/earth.png";
+import planeImg from "../assets/trips/plane.png";
 import { WORK_PROJECTS } from "../data/workProjects";
 import { resolvePicture } from "../lib/resolvePicture";
 import type { HomeImages } from "../types/homeImages";
@@ -34,7 +36,12 @@ const contact = {
   }),
 };
 
-const images: HomeImages = { work, contact };
+const trips = {
+  earth: await resolvePicture({ src: earthImg, widths: [480, 760, 1180] }),
+  plane: await resolvePicture({ src: planeImg, widths: [96, 192] }),
+};
+
+const images: HomeImages = { work, trips, contact };
 
 const workImageSizes = "(min-width: 768px) 34rem, 100vw";
 ---

@@ -12,6 +12,10 @@ export type WorkProjectPicture = {
 
 export type HomeImages = {
   work: WorkProjectPicture[];
+  trips: {
+    earth: ResolvedPicture;
+    plane: ResolvedPicture;
+  };
   contact: {
     headSleepy: ResolvedPicture;
     headAlert: ResolvedPicture;

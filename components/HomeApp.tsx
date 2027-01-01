@@ -5,6 +5,7 @@ import Hero from "./Hero";
 import About from "./About";
 import Work from "./Work";
 import Skills from "./Skills";
+import Trips from "./Trips";
 import Contact from "./Contact";
 import { Footer } from "./Footer";
 import ThemeMenu from "./theme/ThemeMenu";
@@ -24,6 +25,7 @@ export default function HomeApp({ images }: { images: HomeImages }) {
           <About />
           <Work projects={images.work} />
           <Skills />
+          <Trips images={images.trips} />
           <Contact images={images.contact} />
         </main>
         <Footer />
