@@ -16,7 +16,7 @@ resource: public/_headers
 |------|---------|-------|
 | `/*` | `Origin-Agent-Cluster: ?1`, `Permissions-Policy: tools=(self)` | WebMCP requires origin isolation; `?0` disables `document.modelContext` |
 | `/_astro/*` | `Cache-Control` 1y + `immutable` | Fingerprinted; new content → new URL |
-| `/fonts/*`, `/sounds/*`, `/works/*`, `/anya/*` | 1y + `immutable` | **Stable URLs** — see pitfall |
+| `/fonts/*`, `/sounds/*`, `/works/*`, `/logos/*`, `/anya/*` | 1y + `immutable` | **Stable URLs** — see pitfall |
 | favicons, `og-image.jpg`, `cat-treat.out.png` | 7d | Same URL can change |
 | `/rss.xml` | 1h | Feed may lag; HTML does not |
 
@@ -27,3 +27,4 @@ resource: public/_headers
 3. **Dashboard conflict:** Cache/Transform Rules that also set `Cache-Control` can diverge from `_headers`. Check live: `curl -sI <url> \| grep -i cache-control`.
 4. **Never long-cache HTML:** The `/*` rule is for origin isolation only. Do not add long `max-age`/`immutable` there.
 5. **RSS lag:** New posts can take up to 1h to appear in feeds.
+6. **`/work*` is not served by Pages:** A Worker route (`aaryan.cc/work*` → `aaryanporwal-work`) catches every path starting with `/work`, including `/works/*`, and returns an empty 404. It works on `www`, previews and localhost, so it only breaks on `aaryan.cc`. Do not reference public files under that prefix; logos live in `/logos/`.
